@@ -8,7 +8,7 @@ ${BASE_URL}       http://localhost:8080/TPOTT2026-1.0-SNAPSHOT
 
 *** Keywords ***
 Create API Session
-    ${auth}=    Evaluate    ('admin', 'password')
+    @{auth}=    Create List    admin    password
     Create Session    api    ${BASE_URL}    auth=${auth}
 
 Create API Session Sans Authentification
