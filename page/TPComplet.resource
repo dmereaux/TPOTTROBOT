@@ -41,7 +41,7 @@ Verifier nombre produits égal à ${nb}
     @{liste_produits}=  Get WebElements  ${LOC_LISTE_NOM_PRODUIT}
     ${nb_produits}=  Get Length  ${liste_produits}
     Should Be Equal As Integers  ${nb_produits}  ${nb}
- selectionner produit à cocher par ${nom}
+selectionner produit à cocher par ${nom}
     Element Should Be Visible  ${LOC_LISTE_PRODUITS}
     @{liste_produits}=  Get WebElements  ${LOC_LISTE_NOM_PRODUIT}
     ${nb_produits}=  Get Length  ${liste_produits}
