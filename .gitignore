@@ -1,0 +1,9 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+gecko*.log
+.venv/
+results/
+log.html
+output.xml
+report.html
+selenium-screenshot-*.png
+
