@@ -10,15 +10,8 @@ ${BASE_URL}       http://localhost:8080/TPOTT2026-1.0-SNAPSHOT
 Create API Session
     @{auth}=    Create List    admin    password
     Create Session    api    ${BASE_URL}    auth=${auth}
-
-Create API Session Sans Authentification
-    Create Session    api_sans_auth    ${BASE_URL}
-
-Requête Montant
-    [Arguments]    ${total}
-    ${response}=    GET On Session    api    /rest/montant    params=total=${total}  expected_status=200
-    RETURN    ${response.json()["montant"]}  
-Requête Montant Sans Authentification
-    [Arguments]    ${total}
-    ${response}=    GET On Session    api_sans_auth    /rest/montant    params=total=${total}  expected_status=401
+# creer une session sans authentification pour tester l'accès refusé
+# créer un mot cle pour la requête montant avec authentification
+# créer un mot cle pour la requête montant sans authentification
+ 
 

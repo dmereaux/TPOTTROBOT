@@ -5,4 +5,4 @@ Suite Setup       Create API Session Sans Authentification
 *** Test Cases ***
 Verifier Que L'Accès Sans Authentification Est Refusé
     [Documentation]    Vérifie que l'accès au endpoint /rest/montant sans authentification est refusé.
-    Requête Montant Sans Authentification    100.0
+    Log To Console    Vérification de l'accès sans authentification au endpoint /rest/montant.

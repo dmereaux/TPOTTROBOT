@@ -5,7 +5,6 @@ ${URL}   http://localhost:8080/TPOTT2026-1.0-SNAPSHOT/home
 ${NAVIGATEUR}     FF
 # page accueil
 ${LOC_SAISIE}  //*[@id="item"]
-${LOC_BOUTON_RECHERCHE}  //*[@id="Recherche"]/form/button
 ${LOC_BOUTON_LISTE}  //*[@id="ListProduits"]/form/button
 # page liste produits
 ${LOC_TITRE}  //h2
@@ -20,21 +19,19 @@ ${LOC_MSG}  //*[@id="nb"]
 ${LOC_TITRE_RECHERCHE}  //h2
 ${LOC_LISTE_PRODUITS_RECHERCHE}  //*[@id="table"]
 ${LOC_LISTE_NOM_PRODUIT_RECHERCHE}  //*[@id="table"]//tr/td[2]
-${LOC_MSG_RECHERCHE}  //*[@id="nb"]
+
 
 *** Keywords ***
 Ouvrir TPComplet
    Open Browser  ${URL}  ${NAVIGATEUR}    
 # Keywords pour la page accueil 
-Saisir recherche ${saisie}
-    Input Text  ${LOC_SAISIE}  ${saisie}
-    Click Element  ${LOC_BOUTON_RECHERCHE}
-    verifier titre page Resultat de la recherche
+
 verifier titre page ${titre}
     Element Text Should Be  ${LOC_TITRE}  ${titre}
 Afficher liste produits
     Click Element  ${LOC_BOUTON_LISTE}
     verifier titre page Liste des produits
+
 # Keywords pour la page liste produits
 Verifier nombre produits égal à ${nb} 
     Element Should Be Visible  ${LOC_LISTE_PRODUITS}
@@ -54,8 +51,7 @@ Calculer total
     ${total}=  Get Text  ${LOC_TOTAL}
     RETURN  ${total}
 
-Verifier message ${msg}
-    Element Text Should Be  ${LOC_MSG}  ${msg}
+
 
 # keywords pour la page resultats recherche
 verifier titre page Resultats de la recherche
